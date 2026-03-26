@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calorie Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Calorie Tracker</h1>
+    <p class="subtitle">Track calories by meal</p>
+
+    <div class="meal-form card">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="meal-name">Meal Name</label>
+          <input type="text" id="meal-name" placeholder="e.g. Breakfast" />
+        </div>
+        <div class="form-group">
+          <label for="meal-type">Meal Type</label>
+          <select id="meal-type">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snack">Snack</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="food-entry">
+        <h3>Add Food Items</h3>
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="food-name">Food</label>
+            <input type="text" id="food-name" placeholder="e.g. Chicken Breast" />
+          </div>
+          <div class="form-group">
+            <label for="food-calories">Calories</label>
+            <input type="number" id="food-calories" placeholder="kcal" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="food-quantity">Qty</label>
+            <input type="number" id="food-quantity" value="1" min="1" />
+          </div>
+          <div class="form-group align-end">
+            <button id="add-food-btn" class="btn btn-secondary">+ Add</button>
+          </div>
+        </div>
+
+        <ul id="food-list" class="food-list"></ul>
+        <div id="meal-subtotal" class="meal-subtotal hidden">
+          Subtotal: <span id="subtotal-value">0</span> kcal
+        </div>
+      </div>
+
+      <button id="add-meal-btn" class="btn btn-primary">Save Meal</button>
+    </div>
+
+    <div id="meals-section" class="meals-section hidden">
+      <div class="summary-bar">
+        <div class="summary-item">
+          <span class="summary-label">Total Today</span>
+          <span id="total-calories" class="summary-value">0 kcal</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Daily Goal</span>
+          <div class="goal-input">
+            <input type="number" id="daily-goal" value="2000" min="0" />
+            <span>kcal</span>
+          </div>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Remaining</span>
+          <span id="remaining-calories" class="summary-value">2000 kcal</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <div id="meals-list" class="meals-list"></div>
+
+      <button id="clear-btn" class="btn btn-danger">Clear All</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
